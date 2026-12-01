@@ -7,10 +7,10 @@ import {
   Menu, 
   X, 
   Sparkles, 
-  BookOpenCheck,
   ShieldCheck,
   PhoneCall,
-  Check
+  Check,
+  Presentation
 } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 
@@ -24,7 +24,7 @@ export default function Navbar() {
     { name: 'Book a Chef', path: '/book-chef', icon: UtensilsCrossed, accent: 'text-orange-500' },
     { name: 'Plan an Event', path: '/plan-event', icon: PartyPopper, accent: 'text-amber-500' },
     { name: 'Why Us', path: '/why-us' },
-    { name: 'Project Docs', path: '/project-docs', badge: 'SE 2026' },
+    { name: 'Pitch Deck', path: '/presentation', icon: Presentation, accent: 'text-orange-600' },
   ];
 
   const closeMobile = () => setMobileMenuOpen(false);
@@ -35,21 +35,18 @@ export default function Navbar() {
       <div className="bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white text-xs py-1.5 px-4 font-medium">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="bg-white/20 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">SE Project</span>
-            <span className="hidden sm:inline">On-Demand Domestic Culinary & Budget House Party Services</span>
+            <span className="bg-white/20 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">On-Demand</span>
+            <span className="hidden sm:inline">Domestic Culinary &amp; Budget House Party Services</span>
             <span className="sm:hidden">On-Demand Domestic Chefs</span>
           </div>
           <div className="flex items-center gap-4 text-[11px]">
-            <Link 
-              to="/project-docs"
-              className="underline hover:text-orange-200 transition-colors flex items-center gap-1 font-semibold"
-            >
-              <BookOpenCheck className="w-3.5 h-3.5" />
-              SRS & Team Specs
-            </Link>
+            <span className="hidden sm:flex items-center gap-1 font-semibold">
+              <Sparkles className="w-3.5 h-3.5" />
+              30–45 Min Rapid Chef Arrival
+            </span>
             <span className="hidden md:inline text-orange-200">•</span>
             <span className="hidden md:flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> 100% Police Verified & Hygienic
+              <ShieldCheck className="w-3.5 h-3.5" /> 100% Police Verified &amp; Hygienic
             </span>
           </div>
         </div>

@@ -326,7 +326,7 @@ export const EVENT_RENTAL_ITEMS = [
     unit: 'chair / evening',
     icon: 'Armchair',
     desc: 'Clean, stackable cushioned chairs with optional linen seat cover.',
-    image: 'https://images.unsplash.com/photo-1580481077195-c328a37db77a?w=400&auto=format&fit=crop&q=80'
+    image: '/images/banquet-chairs.jpg'
   },
   {
     id: 'rent-table',
@@ -385,7 +385,7 @@ export const DECORATION_THEMES = [
     tag: 'Festive Classic',
     desc: 'Natural yellow & orange marigold garlands, brass floating urli bowls with flower petals, traditional diyas and rangoli stencil kit.',
     idealFor: 'Puja, Diwali, Eid, Housewarming (Griha Pravesh)',
-    image: 'https://images.unsplash.com/photo-1545232979-fbf68fe9b1af?w=500&auto=format&fit=crop&q=80'
+    image: '/images/traditional-festive-marigold.jpg'
   }
 ];
 

@@ -12,8 +12,8 @@ import HomePage from './pages/HomePage';
 import BookChefPage from './pages/BookChefPage';
 import PlanEventPage from './pages/PlanEventPage';
 import WhyUsPage from './pages/WhyUsPage';
-import ProjectDocsPage from './pages/ProjectDocsPage';
 import CheckoutPage from './pages/CheckoutPage';
+import PresentationPage from './pages/PresentationPage';
 
 export default function App() {
   return (
@@ -30,7 +30,7 @@ export default function App() {
                 <Route path="/book-chef" element={<BookChefPage />} />
                 <Route path="/plan-event" element={<PlanEventPage />} />
                 <Route path="/why-us" element={<WhyUsPage />} />
-                <Route path="/project-docs" element={<ProjectDocsPage />} />
+                <Route path="/presentation" element={<PresentationPage />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
                 {/* Fallback route */}
                 <Route path="*" element={<HomePage />} />

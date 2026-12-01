@@ -7,8 +7,8 @@ export default function FloatingCartPill() {
   const { totalCartCount, grandTotal, setIsCartDrawerOpen } = useBooking();
   const location = useLocation();
 
-  // Hide the floating pill on the checkout page to avoid redundancy
-  if (location.pathname === '/checkout') return null;
+  // Hide the floating pill on checkout and presentation slides
+  if (location.pathname === '/checkout' || location.pathname === '/presentation') return null;
 
   return (
     <aside aria-label="Quick order summary" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-lg">

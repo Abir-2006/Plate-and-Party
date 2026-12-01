@@ -98,7 +98,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Hero Visual Card */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 pb-4 sm:pb-12">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white relative">
                   <img 
@@ -107,20 +107,27 @@ export default function HomePage() {
                     className="w-full h-80 sm:h-96 object-cover"
                   />
                   
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-6 text-white">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                        <Sparkles className="w-3 h-3" /> Live Dispatch
-                      </span>
-                      <span className="text-xs text-slate-200">24 Chefs Available Now</span>
+                  {/* Dark bottom gradient scrim over lower half for crisp contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent flex flex-col justify-end p-5 sm:p-6 text-white">
+                    <div className="sm:max-w-[55%] space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+                          <Sparkles className="w-3 h-3" /> Live Dispatch
+                        </span>
+                        <span className="text-xs font-semibold text-white drop-shadow-xs">24 Chefs Available Now</span>
+                      </div>
+                      <h3 className="text-lg sm:text-xl font-bold leading-snug text-white drop-shadow-sm">
+                        Fresh Warm Meals In Your Own Utensils
+                      </h3>
+                      <p className="text-xs text-slate-100 leading-relaxed drop-shadow-xs">
+                        Starting from ₹40–₹80/person labor fee or all-inclusive kits
+                      </p>
                     </div>
-                    <h3 className="text-xl font-bold leading-tight">Fresh Warm Meals In Your Own Utensils</h3>
-                    <p className="text-xs text-slate-300 mt-1">Starting from ₹40–₹80/person labor fee or all-inclusive kits</p>
                   </div>
                 </div>
 
                 {/* Floating Testimonial Badge */}
-                <div className="absolute -top-4 -left-4 sm:-left-6 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-orange-100 flex items-center gap-3">
+                <div className="absolute -top-4 -left-3 sm:-left-6 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-orange-100 flex items-center gap-3 z-10">
                   <div className="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold">
                     <Star className="w-5 h-5 fill-white" />
                   </div>
@@ -133,14 +140,14 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Floating Party Badge */}
-                <div className="absolute -bottom-6 -right-4 sm:-right-6 bg-slate-900 text-white p-4 rounded-2xl shadow-xl border border-slate-700 max-w-[210px]">
+                {/* Budget House Event Card — stacked cleanly below photo on mobile, offset cleanly below bottom-right on desktop */}
+                <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-12 sm:-right-4 lg:-right-6 bg-slate-900 text-white p-4 rounded-2xl shadow-xl border border-slate-700 w-full sm:max-w-[215px] z-10">
                   <div className="flex items-center gap-2 mb-1">
-                    <PartyPopper className="w-4 h-4 text-amber-400" />
+                    <PartyPopper className="w-4 h-4 text-amber-400 shrink-0" />
                     <span className="text-xs font-bold text-amber-400">Budget House Event</span>
                   </div>
-                  <p className="text-[11px] text-slate-300 leading-snug">
-                    Chairs, tables, theme decoration & mocktails on one single invoice!
+                  <p className="text-[11px] text-slate-200 leading-snug">
+                    Chairs, tables, theme decoration &amp; mocktails on one single invoice!
                   </p>
                 </div>
               </div>

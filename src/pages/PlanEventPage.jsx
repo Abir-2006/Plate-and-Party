@@ -25,6 +25,10 @@ import { useBooking } from '../context/BookingContext';
 
 export default function PlanEventPage() {
   const navigate = useNavigate();
+  const [failedImages, setFailedImages] = React.useState({});
+  const handleImageError = (id) => {
+    setFailedImages((prev) => ({ ...prev, [id]: true }));
+  };
   const {
     eventPlan,
     updateRental,
@@ -340,12 +344,22 @@ export default function PlanEventPage() {
                           : 'border-slate-200 hover:border-purple-300 opacity-90 hover:opacity-100'
                       }`}
                     >
-                      <div className="h-28 sm:h-32 overflow-hidden bg-slate-100">
-                        <img 
-                          src={theme.image} 
-                          alt={theme.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
-                        />
+                      <div className="h-28 sm:h-32 overflow-hidden bg-slate-100 relative">
+                        {failedImages[theme.id] ? (
+                          <div className="w-full h-full bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 flex flex-col items-center justify-center text-white p-3 text-center">
+                            <Sparkles className="w-7 h-7 mb-1 text-amber-100 drop-shadow-xs" />
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider bg-black/20 px-2 py-0.5 rounded-full">
+                              {theme.tag}
+                            </span>
+                          </div>
+                        ) : (
+                          <img 
+                            src={theme.image} 
+                            alt={theme.name}
+                            onError={() => handleImageError(theme.id)}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+                          />
+                        )}
                       </div>
                       <div className="p-3 bg-white">
                         <div className="flex items-center justify-between">
